@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batcomputadora - Protocolo Papá</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #060709;
+            color: #00ffcc;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        /* Contenedor de la Máscara de Batman */
+        .mask-container {
+            width: 240px;
+            height: 240px;
+            position: relative;
+            opacity: 0;
+            transform: scale(0.7) translateY(20px);
+            transition: all 1.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .mask-container.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Animación de flotación limpia */
+        .bat-mask {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 25px rgba(0, 240, 255, 0.5));
+            animation: flotar 4s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+            0%, 100’% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Consola de la Batcomputadora */
+        .terminal {
+            background: rgba(10, 14, 20, 0.9);
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            width: 100%;
+            text-align: left;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.1);
+            backdrop-filter: blur(5px);
+            height: 260px;
+            overflow-y: auto;
+        }
+
+        .line {
+            margin-bottom: 8px;
+            white-space: pre-wrap;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .line.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .highlight {
+            color: #ffcc00;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+        }
+
+        .system-init {
+            color: #ff3366;
+            font-weight: bold;
+        }
+
+        /* Cursor de la terminal */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background-color: #00ffcc;
+            animation: parpadeo 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes parpadeo {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .terminal::-webkit-scrollbar {
+            width: 6px;
+        }
+        .terminal::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 204, 0.2);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Máscara de Batman Refactorizada con Silueta Real -->
+        <div class="mask-container" id="maskContainer">
+            <svg class="bat-mask" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Gradiente de jabón líquido optimizado que rota ángulos internamente -->
+                    <linearGradient id="jabonLiquido" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00f0ff">
+                            <animate attributeName="stop-color" values="#00f0ff;#ff00aa;#7f00ff;#00ffaa;#00f0ff" dur="5s" repeatCount="indefinite" />
+                        </stop>
+                        <stop offset="35%" stop-color="#7f00ff">
+                            <animate attributeName="stop-color" values="#7f00ff;#00f0ff;#ff00aa;#7f00ff;#7f00ff" dur="5s" repeatCount="indefinite" />
+                        </stop>
+                        <stop offset="70%" stop-color="#ff00aa">
+                            <animate attributeName="stop-color" values="#ff00aa;#7f00ff;#00ffaa;#00f0ff;#ff00aa" dur="5s" repeatCount="indefinite" />
+                        </stop>
+                        <stop offset="100%" stop-color="#00ffaa">
+                            <animate attributeName="stop-color" values="#00ffaa;#ff00aa;#00f0ff;#7f00ff;#00ffaa" dur="5s" repeatCount="indefinite" />
+                        </stop>
+                        <!-- Animación de movimiento del eje del gradiente para simular fluidez líquida -->
+                        <animateTransform attributeName="gradientTransform" type="rotate" from="0 50 50" to="360 50 50" dur="8s" repeatCount="indefinite"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Silueta de la Máscara de Batman (Cowl Oficial) -->
+                <path fill="url(#jabonLiquido)" d="
+                    M 50,92 
+                    L 28,70 
+                    C 24,55 21,42 21,36 
+                    L 25,4 
+                    L 39,26 
+                    C 43,24 47,23 50,23 
+                    C 53,23 57,24 61,26 
+                    L 75,4 
+                    L 79,36 
+                    C 79,42 76,55 72,70 
+                    Z" 
+                />
+
+                <!-- Ojos tácticos y agresivos de Batman (Recortan el fondo exacto) -->
+                <path fill="#060709" d="M 33,50 Q 41,48 45,54 Q 39,55 33,50 Z" />
+                <path fill="#060709" d="M 67,50 Q 59,48 55,54 Q 61,55 67,50 Z" />
+            </svg>
+        </div>
+
+        <!-- Consola de comandos -->
+        <div class="terminal" id="terminal">
+            <div id="log"></div>
+            <span class="cursor"></span>
+        </div>
+
+    </div>
+
+    <script>
+        const logContainer = document.getElementById('log');
+        const maskContainer = document.getElementById('maskContainer');
+        const terminal = document.getElementById('terminal');
+
+        const secuencias = [
+            { texto: "=== [INICIANDO SISTEMA BATCOMPUTADORA] ===", clase: "system-init" },
+            { texto: "...Buscando Registro de Héroe No Reconocido...", clase: "" },
+            { texto: "...ANALIZANDO ATRIBUTOS DE SEGURIDAD...", clase: "" },
+            { texto: "> Guardián Silencioso: CONFIRMADO", clase: "" },
+            { texto: "> Protector Vigilante: CONFIRMADO", clase: "" },
+            { texto: "> Siempre Presente:    CONFIRMADO", clase: "" },
+            { texto: "\n[CONCORDANCIA ENCONTRADA EXTRAORDINARIA]", clase: "highlight" },
+            { texto: "IDENTIDAD DETECTADA: PAPÁ\n", clase: "highlight", accion: "mostrarBat" },
+            { texto: "=== [PROTOCOLO DÍA DEL PADRE ACTIVADO] ===", clase: "system-init" },
+            { texto: '"Gracias por ser mi Caballero de la Noche.', clase: "highlight" },
+            { texto: 'Tu heroísmo silencioso es mi mayor inspiración."', clase: "highlight" },
+            { texto: "\n> Papa.status = 'LEYENDA'", clase: "" }
+        ];
+
+        let index = 0;
+
+        function escribirConsola() {
+            if (index < secuencias.length) {
+                const info = secuencias[index];
+                const item = document.createElement('div');
+                item.className = `line ${info.clase}`;
+                item.textContent = info.texto;
+                logContainer.appendChild(item);
+                
+                setTimeout(() => {
+                    item.classList.add('visible');
+                    terminal.scrollTop = terminal.scrollHeight;
+                }, 50);
+
+                if (info.accion === "mostrarBat") {
+                    setTimeout(() => {
+                        maskContainer.classList.add('show');
+                    }, 400);
+                }
+
+                index++;
+                setTimeout(escribirConsola, 1100);
+            }
+        }
+
+        setTimeout(escribirConsola, 800);
+    </script>
+</body>
+</html>
